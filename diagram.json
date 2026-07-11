@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Sarah Salsa",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -201.3, "left": -101.4, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht2", "top": -66.9, "left": -101.4, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht3", "top": 86.7, "left": -101.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "fan1",
+      "top": -128.4,
+      "left": -159.4,
+      "attrs": { "color": "blue" }
+    },
+    { "type": "wokwi-led", "id": "fan2", "top": 6, "left": -159.4, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-led",
+      "id": "fan3",
+      "top": 159.6,
+      "left": -159.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -70.4,
+      "left": 149.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:15", "green", [] ],
+    [ "dht2:VCC", "esp:3V3", "red", [] ],
+    [ "dht2:GND", "esp:GND.1", "black", [] ],
+    [ "dht2:SDA", "esp:4", "green", [] ],
+    [ "dht3:VCC", "esp:3V3", "red", [] ],
+    [ "dht3:GND", "esp:GND.1", "black", [] ],
+    [ "dht3:SDA", "esp:16", "green", [] ],
+    [ "fan1:A", "esp:25", "blue", [] ],
+    [ "fan1:C", "esp:GND.2", "black", [] ],
+    [ "fan2:A", "esp:26", "green", [] ],
+    [ "fan2:C", "esp:GND.2", "black", [] ],
+    [ "fan3:A", "esp:27", "red", [] ],
+    [ "fan3:C", "esp:GND.2", "black", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [] ],
+    [ "lcd1:VCC", "esp:5V", "red", [] ],
+    [ "lcd1:SDA", "esp:21", "green", [] ],
+    [ "lcd1:SCL", "esp:22", "yellow", [] ]
+  ],
+  "dependencies": {}
+}
